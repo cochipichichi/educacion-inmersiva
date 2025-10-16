@@ -1,5 +1,5 @@
 
-# Plataforma Exámenes Libres — San Nicolás 360°
+# Plataforma Exámenes
 
 Portal listo para **venta individual a apoderados** y uso en casa por estudiantes que rinden **exámenes libres** en el liceo.
 Incluye: **planes**, **panel de estudiante**, **panel de apoderados**, **panel admin**, **3 módulos demo integrados** y **modo offline**.
