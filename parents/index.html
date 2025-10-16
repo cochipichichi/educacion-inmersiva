@@ -1,0 +1,44 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>👨‍👩‍👧 Panel Apoderados — Exámenes Libres</title>
+<link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+<div class="container">
+  <div class="row" style="justify-content:space-between;align-items:center">
+    <h1>👨‍👩‍👧 Panel de Apoderados</h1>
+    <div class="row">
+      <a class="btn" href="/index.html">🏠 Inicio</a>
+      <button class="btn red" onclick="logout()">🚪 Cerrar sesión</button>
+    </div>
+  </div>
+  <div class="card">
+    <h2>📊 Seguimiento del estudiante</h2>
+    <div id="progress"></div>
+  </div>
+  <div class="card">
+    <h2>📬 Alertas y recomendaciones</h2>
+    <p>Recibirás correos/WhatsApp con los hitos importantes (simulacros, tutorías, semana exprés).</p>
+    <div class="row">
+      <span class="badge">Retro personalizada</span>
+      <span class="badge">PIE accesible</span>
+      <span class="badge">VR/AR motivacional</span>
+    </div>
+  </div>
+  <footer><small>Esta es una demo. En producción puedes vincular varios hijos/as en el mismo panel.</small></footer>
+</div>
+<div class="toast"></div>
+<script src="/assets/js/app.js"></script>
+<script>
+const user = current();
+if(!user || user.role!=='parent'){ location.href='/index.html' }
+const childId = user.child;
+const data = store.get('progress', []).filter(p=>p.user===childId);
+renderProgress(document.querySelector('#progress'), data);
+</script>
+</body>
+</html>

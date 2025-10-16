@@ -1,0 +1,60 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🛠️ Panel Admin — Exámenes Libres</title>
+<link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+<div class="container">
+  <div class="row" style="justify-content:space-between;align-items:center">
+    <h1>🛠️ Panel Administrador</h1>
+    <div class="row">
+      <a class="btn" href="/index.html">🏠 Inicio</a>
+      <button class="btn red" onclick="logout()">🚪 Cerrar sesión</button>
+    </div>
+  </div>
+
+  <div class="grid cols-2">
+    <div class="card">
+      <h2>👥 Usuarios</h2>
+      <p>Demo con 3 usuarios sembrados. Puedes ampliar este módulo para matrículas reales.</p>
+      <table class="table" id="ut"></table>
+    </div>
+    <div class="card">
+      <h2>📈 Exportar progreso</h2>
+      <p>Descarga CSV con progreso (localStorage demo).</p>
+      <button class="btn blue" onclick="exportCSV()">⬇️ Exportar CSV</button>
+    </div>
+    <div class="card">
+      <h2>⚙️ Configuración</h2>
+      <p>URLs para integrar con Google Sheets / Apps Script (POST). Edita <code>config.json</code>.</p>
+      <ul>
+        <li>Endpoint de respuestas</li>
+        <li>Webhook de pagos</li>
+        <li>Notificaciones a apoderados</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>🧩 Módulos (repos integrados)</h2>
+      <div class="toc">
+        <a href="/modules/cadenas-troficas/index.html">🕸️ Cadenas Tróficas</a>
+        <a href="/modules/craneos-conectados/index.html">💀 Cráneos Conectados</a>
+        <a href="/modules/solarsat/index.html">🪐 SolarSat</a>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast"></div>
+<script src="/assets/js/app.js"></script>
+<script>
+const user = current();
+if(!user || user.role!=='admin'){ location.href='/index.html' }
+const ut = document.getElementById('ut');
+const users = store.get('users', []);
+ut.innerHTML = '<tr><th>Nombre</th><th>Rol</th><th>Email</th></tr>' + users.map(u=>`<tr><td>${u.name}</td><td>${u.role}</td><td>${u.email}</td></tr>`).join('');
+</script>
+</body>
+</html>
